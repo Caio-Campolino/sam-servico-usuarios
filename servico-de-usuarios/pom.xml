@@ -6,8 +6,9 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>3.0.4</version>
-    <relativePath/>
+    <!-- Usando a versão que funcionou para você na Aula 03 -->
+    <version>3.0.4</version> 
+    <relativePath/> <!-- lookup parent from repository -->
   </parent>
 
   <groupId>br.com.sam</groupId>
@@ -19,6 +20,10 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <java.version>17</java.version>
+    <!-- Definindo a versão do SpringDoc aqui para facilitar a atualização -->
+    <springdoc.version>2.5.0</springdoc.version> 
+    <!-- Definindo a versão do AWS SDK BOM aqui -->
+    <aws.sdk.bom.version>2.19.25</aws.sdk.bom.version>
   </properties>
 
   <dependencyManagement>
@@ -26,7 +31,7 @@
       <dependency>
         <groupId>software.amazon.awssdk</groupId>
         <artifactId>bom</artifactId>
-        <version>2.19.25</version>
+        <version>${aws.sdk.bom.version}</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -35,39 +40,78 @@
 
   <dependencies>
     
+    <!-- == DEPENDÊNCIAS CORE SPRING BOOT == -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter</artifactId>
     </dependency>
 
+    <!-- == DEPENDÊNCIAS AULA 03 (DynamoDB) == -->
     <dependency>
       <groupId>com.github.derjust</groupId>
       <artifactId>spring-data-dynamodb</artifactId>
       <version>5.1.0</version>
     </dependency>
-
+    <dependency>
+        <!-- AWS SDK v1 Core (necessário pelo spring-data-dynamodb 5.1.0) -->
+        <groupId>com.amazonaws</groupId>
+        <artifactId>aws-java-sdk-dynamodb</artifactId>
+        <version>1.12.748</version> <!-- Exemplo de versão compatível -->
+    </dependency>
+    <!-- AWS SDK V2 (exemplo do professor, pode ser útil) -->
     <dependency>
       <groupId>software.amazon.awssdk</groupId>
       <artifactId>s3</artifactId>
     </dependency>
 
+    <!-- == DEPENDÊNCIAS AULA 04 (Web/REST/Swagger) == -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springdoc</groupId>
+      <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+      <version>${springdoc.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-devtools</artifactId>
+      <scope>runtime</scope>
+      <optional>true</optional>
+    </dependency>
+    <dependency>
+      <groupId>jakarta.validation</groupId>
+      <artifactId>jakarta.validation-api</artifactId>
+      <!-- Versão gerenciada pelo spring-boot-starter-parent -->
+    </dependency>
+    <!-- Dependência necessária para IteratorUtils -->
+    <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-collections4</artifactId>
+        <version>4.4</version> <!-- Versão mencionada pelo professor -->
+    </dependency>
+
+
+    <!-- == DEPENDÊNCIAS DE TESTE (JUnit 4 + Vintage Engine) == -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>
       <scope>test</scope>
+      <!-- Excluir JUnit 5 padrão para evitar conflitos -->
+      <exclusions>
+          <exclusion>
+              <groupId>org.junit.jupiter</groupId>
+              <artifactId>junit-jupiter</artifactId>
+          </exclusion>
+      </exclusions>
     </dependency>
-    
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
-      <version>4.13.2</version>
+      <!-- Versão gerenciada pelo spring-boot-starter-parent -->
       <scope>test</scope>
     </dependency>
-
-    <!-- 
-      *** ADIÇÃO NECESSÁRIA AQUI ***
-      Esta dependência permite que o runner do JUnit 5 execute testes do JUnit 4 (vintage).
-    -->
     <dependency>
       <groupId>org.junit.vintage</groupId>
       <artifactId>junit-vintage-engine</artifactId>
@@ -85,3 +129,4 @@
     </plugins>
   </build>
 </project>
+

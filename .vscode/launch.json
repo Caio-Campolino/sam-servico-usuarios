@@ -1,0 +1,16 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Launch SAM Usuario Service", // Nome descritivo da configuração
+            "request": "launch",
+            "mainClass": "br.com.sam.Application", // Caminho completo da sua classe principal
+            "projectName": "servico-de-usuarios",   // Nome do projeto Maven (artifactId)
+            "vmArgs": "-Dspring.config.location=/home/caiocampolino/sam-config/" // Argumento para a JVM encontrar o application.properties
+        }
+    ]
+}

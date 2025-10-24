@@ -1,3 +1,6 @@
+br/com/sam/negocio/UsuarioService.class
+br/com/sam/rest/UsuarioController.class
+br/com/sam/Application.class
+br/com/sam/persistencia/DynamoDBConfig.class
 br/com/sam/entidades/Usuario.class
 br/com/sam/persistencia/UsuarioRepository.class
-br/com/sam/persistencia/DynamoDBConfig.class
