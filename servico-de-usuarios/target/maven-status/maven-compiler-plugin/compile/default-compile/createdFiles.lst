@@ -1,0 +1,3 @@
+br/com/sam/entidades/Usuario.class
+br/com/sam/persistencia/UsuarioRepository.class
+br/com/sam/persistencia/DynamoDBConfig.class

@@ -1,0 +1,3 @@
+/home/caiocampolino/sdm/servico-de-usuarios/src/main/java/br/com/sam/entidades/Usuario.java
+/home/caiocampolino/sdm/servico-de-usuarios/src/main/java/br/com/sam/persistencia/DynamoDBConfig.java
+/home/caiocampolino/sdm/servico-de-usuarios/src/main/java/br/com/sam/persistencia/UsuarioRepository.java
