@@ -2,13 +2,13 @@
 
 Este repositório contém o código-fonte do microsserviço de gerenciamento de usuários para o projeto **SAM (Sistema de Monitoramento de Ambientes)**, desenvolvido como parte da disciplina de Sistemas Distribuídos e Mobile.
 
-## **🎯 Objetivo do Projeto (SAM)**
+## ** Objetivo do Projeto (SAM)**
 
 O **SAM** visa ser uma plataforma cloud-native para monitorar condições ambientais (como temperatura, umidade, etc.) de locais críticos (ex: salas de servidores) em tempo real, utilizando sensores IoT simulados, armazenamento distribuído e visualização via aplicativo mobile e dashboards.
 
 Este microsserviço específico (servico-de-usuarios) é responsável por gerenciar as entidades de Usuário/Administrador da plataforma, oferecendo uma API RESTful para operações CRUD (Create, Read, Update, Delete).
 
-## **✨ Funcionalidades Implementadas**
+## ** Funcionalidades Implementadas**
 
 * **API RESTful** para gerenciamento de Usuários:  
   * POST /usuarios: Cria um novo usuário.  
@@ -54,7 +54,7 @@ Este microsserviço segue uma arquitetura em camadas:
 * **Application.java:** Ponto de entrada da aplicação Spring Boot.  
 * **DynamoDBConfig.java:** Configuração da conexão com o DynamoDB, lendo as credenciais de um arquivo externo.
 
-## **🚀 Como Executar**
+## ** Como Executar**
 
 ### **Pré-requisitos**
 
@@ -109,7 +109,7 @@ Este microsserviço segue uma arquitetura em camadas:
    * Use \--rm para remover o contêiner automaticamente ao parar (com Ctrl+C).  
 3. A API estará disponível em http://localhost:8080/sam-api.
 
-## **✅ Como Testar**
+## ** Como Testar**
 
 Com a aplicação rodando (localmente ou via Docker):
 
@@ -128,9 +128,5 @@ Com a aplicação rodando (localmente ou via Docker):
 3. Um **Cluster** ECS Fargate é utilizado para executar a Task.  
 4. Um **Security Group** é configurado para permitir acesso à porta 8080 da Task Fargate a partir de IPs específicos (ex: My IP).  
 5. A API fica acessível através do **IP público** atribuído à Task Fargate.
-
-## **👨‍💻 Autor**
-
-* **Caio Campolino**
 
 *Este projeto foi desenvolvido para fins acadêmicos na disciplina de Sistemas Distribuídos e Mobile.*
